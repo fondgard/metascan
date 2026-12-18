@@ -7,7 +7,7 @@
     <strong>Asynchronous OSINT Username Reconnaissance and Verification Tool</strong>
   </p>
   <p>
-    <a href="https://github.com/fondgard/metascan/actions"><img src="https://img.shields.io/badge/build-passing-brightgreen.svg" alt="Build Status"></a>
+    <a href="https://github.com/fondgard/metascan/actions/workflows/security-audit.yml"><img src="https://github.com/fondgard/metascan/actions/workflows/security-audit.yml/badge.svg" alt="Build Status"></a>
     <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11+-blue.svg" alt="Python Version"></a>
     <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-policy-blue.svg" alt="Security Policy"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
@@ -167,7 +167,7 @@ Target Username
      .\install_dependencies.ps1
      ```
 
-   The script clones external repositories into `~/.local/share/metascan` (or `%LOCALAPPDATA%\metascan`), checks out pinned commits with SHA-256 verification, installs Python requirements, and sets up CLI wrappers.
+   The script clones external repositories into `~/.local/share/metascan` (or `%LOCALAPPDATA%\metascan`), checks out dependencies pinned to immutable Git commit hashes, installs Python requirements, and sets up CLI wrappers.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -247,13 +247,13 @@ Code contributions and releases are validated via GitHub Actions (`.github/workf
 - **SAST Auditing**: Static application security testing via **Bandit** (`bandit -r metascan`).
 - **PEP-8 Linting**: Code style and syntax checking via **Flake8** (`flake8 metascan tests`).
 - **Regression Testing**: Automated test suite execution via **pytest** and **pytest-asyncio** across Python 3.11, 3.12, and 3.13.
-- **Supply Chain Integrity**: External dependencies pinned to audited Git commit hashes with SHA-256 integrity verification.
+- **Supply Chain Integrity**: External dependencies pinned to immutable, audited Git commit hashes.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Security Policy
 
-Security issues should be reported responsibly and privately. Please refer to [SECURITY.md](SECURITY.md) for reporting procedures and contact details (`[m.konyaev@proton.me]`). Do not disclose vulnerabilities in public GitHub Issues.
+Security issues should be reported responsibly and privately. Please refer to [SECURITY.md](SECURITY.md) for reporting procedures and contact details (`m.konyaev@proton.me`). Do not disclose vulnerabilities in public GitHub Issues.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

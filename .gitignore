@@ -32,10 +32,9 @@ sherlock/
 maigret/
 blackbird/
 
-# Generated reports (preserve example.html)
+# Generated reports
 reports/*.html
 reports/*.json
-!example.html
 
 # IDE & OS
 .vscode/

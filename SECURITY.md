@@ -32,7 +32,7 @@ If you identify a security vulnerability in MetaScan, report it privately.
 
 Submit vulnerability reports via email:
 
-**`[m.konyaev@proton.me]`**
+**`m.konyaev@proton.me`**
 
 *Subject line prefix*: `[SECURITY] MetaScan Vulnerability Report`
 
@@ -56,7 +56,7 @@ To assist the development and security engineering team in rapid triage and repr
 
 ## Security Best Practices for Operators
 
-1. **Supply Chain Integrity**: Use the provided provisioning scripts (`install_dependencies.sh` / `install_dependencies.ps1`), which enforce commit-pinned checkouts and hash verification for external tools.
+1. **Supply Chain Integrity**: Use the provided provisioning scripts (`install_dependencies.sh` / `install_dependencies.ps1`), which pin external tools to immutable Git commit hashes.
 2. **Execution Context**: Execute scans in dedicated virtual environments (`.venv`) or isolated containers.
 3. **Target Validation**: MetaScan enforces input sanitization on usernames to prevent command and path injection. Do not bypass CLI validation.
 4. **Local Execution**: MetaScan operates with 100% local execution and zero telemetry. Do not expose local report outputs to untrusted networks without access controls.

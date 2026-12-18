@@ -62,12 +62,12 @@ class TestNormalizeUrl:
             ),
             # YouTube channel with /about normalizes to channel URL
             (
-                "https://www.youtube.com/@ponchegg/about",
-                "https://youtube.com/@ponchegg",
+                "https://www.youtube.com/@sampleuser/about",
+                "https://youtube.com/@sampleuser",
             ),
             (
-                "https://youtube.com/@ponchegg/about/",
-                "https://youtube.com/@ponchegg",
+                "https://youtube.com/@sampleuser/about/",
+                "https://youtube.com/@sampleuser",
             ),
             # Schemeless URL with www
             (
@@ -231,14 +231,14 @@ class TestResultRegistryDedup:
     @pytest.mark.asyncio
     async def test_youtube_about_merged(self) -> None:
         """YouTube channel URL and /about URL must deduplicate into a single entry."""
-        reg = ResultRegistry(target="ponchegg", scanners=["Maigret", "Blackbird"])
+        reg = ResultRegistry(target="sampleuser", scanners=["Maigret", "Blackbird"])
 
-        await reg.add_result("YouTube", "https://www.youtube.com/@ponchegg", "Maigret")
-        await reg.add_result("YouTube", "https://www.youtube.com/@ponchegg/about", "Blackbird")
+        await reg.add_result("YouTube", "https://www.youtube.com/@sampleuser", "Maigret")
+        await reg.add_result("YouTube", "https://www.youtube.com/@sampleuser/about", "Blackbird")
 
         entries = reg.all_entries()
         assert len(entries) == 1
-        assert entries[0].url == "https://www.youtube.com/@ponchegg"
+        assert entries[0].url == "https://www.youtube.com/@sampleuser"
         assert entries[0].tools == ["Maigret", "Blackbird"]
 
     @pytest.mark.asyncio

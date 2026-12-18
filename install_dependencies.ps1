@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # MetaScan — OSINT Dependencies Installer (Windows PowerShell)
 # Installs PyPI dependencies (Sherlock, Maigret) and external tools (Blackbird)
 # into standard user directory without polluting the MetaScan workspace.
@@ -14,22 +14,6 @@ if (-not $env:VIRTUAL_ENV -or [string]::IsNullOrWhiteSpace($env:VIRTUAL_ENV)) {
 
 # Supply Chain Security: Pin external repository to verified commit hash
 $blackbirdCommit = "471ef970b4cd45378de1270c1b2b06687aa158b7"
-
-# Helper function to verify SHA-256 hash for external downloaded artifacts
-function Verify-FileSha256 {
-    param (
-        [Parameter(Mandatory = $true)][string]$FilePath,
-        [Parameter(Mandatory = $true)][string]$ExpectedHash
-    )
-    if (-not (Test-Path $FilePath)) {
-        throw "File not found for hash verification: $FilePath"
-    }
-    $actualHash = (Get-FileHash -Path $FilePath -Algorithm SHA256).Hash.ToLower()
-    if ($actualHash -ne $ExpectedHash.ToLower()) {
-        throw "SHA-256 integrity check failed for $FilePath! Expected: $ExpectedHash, got: $actualHash"
-    }
-    Write-Host "[+] SHA-256 integrity verified for $(Split-Path -Leaf $FilePath)" -ForegroundColor Green
-}
 
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host "  MetaScan: Installing OSINT Dependencies (Windows)" -ForegroundColor Cyan

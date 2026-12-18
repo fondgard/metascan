@@ -85,7 +85,7 @@ mns <username>
 
 ---
 
-## JSON Data Model (from `example.html`)
+## JSON Data Model
 
 This is the canonical shape embedded in every report's **RAW JSON DATA** block:
 
@@ -130,7 +130,7 @@ This is the canonical shape embedded in every report's **RAW JSON DATA** block:
 
 ---
 
-## HTML Report Design (from `example.html`)
+## HTML Report Design
 
 | Section | Behaviour |
 |---|---|

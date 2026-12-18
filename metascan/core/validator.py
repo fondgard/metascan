@@ -1,4 +1,9 @@
-"""AsyncValidator — HTTP validation engine for discovered OSINT profiles."""
+"""AsyncValidator — HTTP validation engine for discovered OSINT profiles.
+
+Disclaimer: Intended strictly for educational purposes, academic research, and
+authorized OSINT/security assessments in compliance with GDPR/DSGVO and
+applicable platform Terms of Service.
+"""
 
 from __future__ import annotations
 
@@ -76,7 +81,7 @@ _BAD_REDIRECT_SUFFIXES: tuple[str, ...] = (
     "/lander",
 )
 
-# SOCS cookie bypasses Google/YouTube GDPR consent screens
+# Default SOCS consent cookie for non-interactive HTTP profile existence checks
 _DEFAULT_COOKIES: dict[str, str] = {
     "SOCS": (
         "CAISNQgDEitib3FfaWRlbnRpdHlmcm9udGVuZHVpc2VydmVyXzIwMjMwODI5"

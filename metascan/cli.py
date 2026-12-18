@@ -1,4 +1,9 @@
-"""MetaScan CLI entry point."""
+"""MetaScan CLI entry point.
+
+Disclaimer: Intended strictly for educational purposes, academic research, and
+authorized OSINT/security assessments in compliance with GDPR/DSGVO and
+applicable platform Terms of Service.
+"""
 
 from __future__ import annotations
 

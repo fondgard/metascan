@@ -16,35 +16,6 @@ fi
 # Supply Chain Security: Pin external repository to verified commit hash
 BLACKBIRD_COMMIT="471ef970b4cd45378de1270c1b2b06687aa158b7"
 
-# Helper function to verify SHA-256 hash for external downloaded artifacts
-verify_sha256() {
-    local file_path="$1"
-    local expected_hash="$2"
-    local actual_hash
-
-    if [ ! -f "$file_path" ]; then
-        echo "[-] Error: File not found for checksum verification: ${file_path}" >&2
-        return 1
-    fi
-
-    if command -v sha256sum >/dev/null 2>&1; then
-        actual_hash=$(sha256sum "$file_path" | awk '{print $1}')
-    elif command -v shasum >/dev/null 2>&1; then
-        actual_hash=$(shasum -a 256 "$file_path" | awk '{print $1}')
-    else
-        echo "[-] Warning: Neither sha256sum nor shasum is available. Skipping checksum validation." >&2
-        return 0
-    fi
-
-    if [ "${actual_hash,,}" != "${expected_hash,,}" ]; then
-        echo "[-] Security Alert: SHA-256 integrity check failed for ${file_path}!" >&2
-        echo "    Expected: ${expected_hash}" >&2
-        echo "    Actual:   ${actual_hash}" >&2
-        return 1
-    fi
-    echo "[+] SHA-256 integrity verified for $(basename "$file_path")"
-}
-
 echo "=================================================="
 echo "  MetaScan: Installing OSINT Dependencies"
 echo "=================================================="

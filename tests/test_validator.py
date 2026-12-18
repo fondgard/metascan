@@ -753,8 +753,8 @@ class TestSpecializedPlatformValidation:
     @pytest.mark.asyncio
     async def test_f3_cool_rejected_lander(self) -> None:
         v = AsyncValidator()
-        entry = _make_entry("F3.cool", "https://f3.cool/ponchegg/")
-        await v.validate_entry(entry, "ponchegg")
+        entry = _make_entry("F3.cool", "https://f3.cool/sampleuser/")
+        await v.validate_entry(entry, "sampleuser")
 
         assert entry.status == ValidationStatus.ERROR
         assert entry.reason == "Redirect to /lander"
@@ -762,9 +762,9 @@ class TestSpecializedPlatformValidation:
     @pytest.mark.asyncio
     async def test_wikipedia_centralauth_rejected(self) -> None:
         v = AsyncValidator()
-        target_url = "https://en.wikipedia.org/wiki/Special:CentralAuth/ponchegg?uselang=qqx"
+        target_url = "https://en.wikipedia.org/wiki/Special:CentralAuth/sampleuser?uselang=qqx"
         entry = _make_entry("Wikipedia", target_url)
-        await v.validate_entry(entry, "ponchegg")
+        await v.validate_entry(entry, "sampleuser")
 
         assert entry.status == ValidationStatus.ERROR
         assert "Special:CentralAuth" in (entry.reason or "")
